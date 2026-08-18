@@ -35,10 +35,16 @@ for index, file in enumerate(tqdm(user_args, desc="Transcribing"), start = 1):
     if not "wav" in file and not "mp3" in file and not "m4a" in file:
         print(f"ERROR: Input file must be a .wav, .mp3, or .m4a file: {file}")
         continue
+
+    txt_file_name = os.path.splitext(file)[0] + ".txt"
+
+    if os.path.exists(txt_file_name):
+        print(f"SKIP: {file} already transcribed -> {txt_file_name}")
+        continue
+
     print(f"Processing file {index}/{arguments}: {file}")
     result = transcribe_model.transcribe(file, verbose=None)
     content = result["text"]
-    txt_file_name = file.replace(".wav", ".txt").replace(".mp3", ".txt").replace(".m4a", ".txt")
     with open(txt_file_name, "w", encoding="utf-8") as f:
         f.write(content)
 
